@@ -4,6 +4,11 @@ A userscript that scans all of your chess.com games and counts your **brilliant 
 
 chess.com only shows brilliants inside Game Review, one game at a time, and its Activity feed lists only some of them. This script goes through your whole game history and gives you the totals.
 
+<p align="center">
+  <img src="docs/panel-year.png" alt="Brilliant counter panel on a chess.com profile: 411 brilliants in 2,156 games, yearly tab, breakdown by time control, colour and opening" width="420">
+</p>
+<p align="center"><sub>The panel on a real profile after a full scan of 2,156 games.</sub></p>
+
 ## Features
 
 - Panel on your profile page (`chess.com/member/<you>`)
