@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Brilliant Counter (compatible with Chess.com)",
+  "short_name": "Brilliant Counter",
+  "version": "3.0.0",
+  "description": "Counts your brilliant moves across all your chess.com games, with week, month, quarter and year stats. Not affiliated with Chess.com.",
+  "author": "Dmytro Zahorodnii",
+  "homepage_url": "https://github.com/dmytrozahor/chesscom-brilliant-counter",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Open Brilliant Counter", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "host_permissions": ["https://api.chess.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
+}

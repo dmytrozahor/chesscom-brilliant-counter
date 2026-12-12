@@ -24,3 +24,14 @@ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
 CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+
+The app (docs/engine/, extension/engine/) bundles Stockfish.js 19 (lite, single-threaded WASM)
+from the npm package "stockfish" 19.0.2 by Nathan Rugg, based on Stockfish
+(https://stockfishchess.org/). It is distributed unmodified under the GNU General Public
+License v3.0; the full license text ships next to the engine as engine/COPYING.txt and in
+vendor/stockfish/COPYING.txt. Source code: https://github.com/nmrugg/stockfish.js and
+https://github.com/official-stockfish/Stockfish
+The engine runs as a separate program (Web Worker, UCI messages); Brilliant Counter's own
+code remains under the MIT License.

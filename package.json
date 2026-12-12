@@ -1,14 +1,13 @@
 {
-  "name": "chesscom-brilliant-counter",
-  "version": "2.0.0",
-  "description": "Userscript that counts your brilliant moves on chess.com per week, month, quarter and year.",
+  "name": "brilliant-counter",
+  "version": "3.0.0",
+  "description": "Counts your brilliant moves across all your chess.com games, with week/month/quarter/year stats. Website + Chrome extension. Compatible with Chess.com; not affiliated.",
   "author": "Dmytro Zahorodnii",
   "license": "MIT",
   "private": true,
   "scripts": {
     "build": "./build.sh",
-    "test": "node test/test.js",
-    "test:built": "node test/e2e.js"
+    "test": "node test/test.js"
   },
   "devDependencies": {
     "chess.js": "0.10.3"

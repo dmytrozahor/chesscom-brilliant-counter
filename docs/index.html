@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brilliant Counter</title>
+<meta name="description" content="Counts your brilliant moves across all your chess games, with weekly, monthly, quarterly and yearly statistics. Compatible with Chess.com; not affiliated.">
+<link rel="icon" href="icons/icon32.png">
+<style>
+:root{--bg:#17191c;--panel:#1f2226;--line:#2e3237;--ink:#e9ebee;--mute:#9aa1a9;--acc:#26c2a3;--acc2:#1d9c83;--warn:#e5a34a;--bad:#e0675a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#7cc4ff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#123c36,#17191c 70%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-block:22px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:48px;height:48px}
+h1{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.sub{margin:2px 0 0;color:var(--mute);font-size:13px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px}
+#user{width:min(280px,70vw)}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#04211b;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{background:#3bd4b5}.btn.sec{background:#2b3036;color:var(--ink)}.btn.sec:hover{background:#353b42}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,tr:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding-block:20px 40px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls label{color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:center}
+.statusrow{margin:12px 0 16px}
+.bar{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;opacity:.5}.bar.on{opacity:1}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+#status{margin:6px 0 0;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpis span{display:block;color:var(--mute);font-size:13px}.kpis strong{font-size:28px;line-height:1.2}
+.kpis div:first-child strong{color:var(--acc)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:700;padding:10px 0;cursor:pointer;min-height:44px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.hint{color:var(--mute);font-size:13px;margin:6px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-size:12px;font-weight:600;text-align:right;padding:6px 8px;white-space:nowrap}
+td{padding:7px 8px;text-align:right;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.periods tbody tr{cursor:pointer}.periods tbody tr:hover{background:#23272c}
+.periods a{color:var(--ink);font-weight:600;text-decoration:none}
+.barcol{width:34%}.barcol i{display:block;height:10px;border-radius:5px;background:var(--acc)}
+.games td,.games th{text-align:left;white-space:nowrap}.games td.op{white-space:normal;min-width:200px;color:var(--mute)}
+.games tr.hasb{background:rgba(38,194,163,.07)}
+.rW{color:#8fd36b}.rL{color:var(--bad)}.rD{color:var(--mute)}
+.mv{display:inline-block;background:rgba(38,194,163,.15);color:#7ae3cc;border-radius:6px;padding:1px 7px;margin:1px 0;text-decoration:none;font-weight:600}
+.mv:hover{background:rgba(38,194,163,.3)}
+.dhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0}
+.dhead h2{margin:0;font-size:24px}.dhead p{margin:0;color:var(--mute);flex-basis:100%}
+.chk{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:26px}
+.grid h3{margin:0 0 6px;font-size:15px}
+.mini td{font-size:14px}
+.empty{color:var(--mute);padding:20px 0}
+details{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}
+details p,details li{color:#c9cdd2;font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-block:18px}
+@media(max-width:600px){h1{font-size:24px}.barcol{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="icons/icon128.png" alt=""><div><h1>Brilliant Counter</h1><p class="sub">Your brilliant moves across every game · compatible with Chess.com</p></div></div>
+  <form id="userform"><input id="user" name="user" placeholder="chess.com username" autocomplete="username" spellcheck="false" required aria-label="chess.com username"><button class="btn" type="submit">Show my brilliants</button></form>
+</div></header>
+<main class="wrap">
+  <div id="app"><p class="empty">Enter your chess.com username to start. Your finished games are loaded from chess.com's public API and analysed with Stockfish right here in your browser.</p></div>
+  <details>
+    <summary>Settings &amp; how it works</summary>
+    <p><label>Engine depth <select id="depth" data-a="depth"><option value="10">10 (fast)</option><option value="12">12</option><option value="14">14 (default)</option><option value="16">16</option><option value="18">18 (slow)</option></select></label>
+      <button class="btn sec" data-a="reset">Forget results for this user</button></p>
+    <ul>
+      <li><b>Games</b> come from chess.com's documented Published-Data API, requested one after another (no parallel requests). Only finished, standard-chess games.</li>
+      <li><b>Sacrifice filter:</b> for each of your moves, a static exchange evaluation checks whether you left material that can be won (net ≥ 1 pawn). Only those moves go to the engine.</li>
+      <li><b>Engine:</b> Stockfish 19 (open source, GPL-3.0) runs locally in your browser.</li>
+      <li><b>Brilliant</b> = the engine rates the move best or within 0.40 pawns of best, you weren't already more than +8, and you're not worse than −1 after it. Sacrifices into a forced mate always count.</li>
+      <li>This is an <b>estimate</b>, calibrated against brilliants chess.com's own Game Review awarded (≈9–10 of 12 recovered). Deep tactics that only pay off many moves later can be missed.</li>
+      <li>Results are stored only in this browser. Nothing is uploaded anywhere.</li>
+    </ul>
+  </details>
+</main>
+<footer><div class="wrap">Brilliant Counter © 2026 Dmytro Zahorodnii · MIT License · <a href="https://github.com/dmytrozahor/chesscom-brilliant-counter">Source on GitHub</a><br>
+Not affiliated with or endorsed by Chess.com. Analyses finished games only; never use engine help in games in progress.</div></footer>
+<script src="lib/chess.js"></script>
+<script src="lib/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
